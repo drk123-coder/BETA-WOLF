@@ -107,20 +107,20 @@ class Application:
         self.label3 = tk.Label(root, text="Current Street:", wraplength=100, font=("Helvetica", 11, "bold"))
         self.label3.place(x=210, y=100, width=100, height=30)
 
-        self.start_box = ttk.Combobox(root, values=[], state="readonly")
+        self.start_box = ttk.Combobox(root, values=sorted(STOPS.keys()), state="readonly")
         self.start_box.place(x=143, y=137, width=234, height=28)
 
         self.label4 = tk.Label(root, text="Destination Street:", font=("Helvetica", 11, "bold"))
         self.label4.place(x=173, y=174, width=174, height=26)
 
-        self.end_box = ttk.Combobox(root, values=[], state="readonly")
+        self.end_box = ttk.Combobox(root, values=sorted(STOPS.keys()), state="readonly")
         self.end_box.place(x=143, y=211, width=234, height=28)
 
         self.button1 = tk.Button(root, text="Proceed", command=self.on_calculate)
         self.button1.place(x=201, y=250, width=119, height=46)
 
         self.result_label = tk.Label(root, text="", font=("Helvetica", 12))
-        self.result_label.place(x=215, y=311, width=90, height=26)
+        self.result_label.place(x=60, y=311, width=400, height=26)
 
     def on_calculate(self):
         start = self.start_box.get()
@@ -129,7 +129,9 @@ class Application:
         if start not in STOPS or end not in STOPS:
             self.result_label.config(text="Please choose both stops first.")
             return
-
+        if start == end:
+            self.result_label.config(text="Current and destination can't be the same.")
+            return
         lat1, lon1 = STOPS[start]
         lat2, lon2 = STOPS[end]
 
