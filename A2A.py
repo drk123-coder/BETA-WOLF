@@ -64,7 +64,7 @@ constant1 = 111_000
 constant2 = 111_000 * math.cos(math.radians(27.7))   
 
 
-THEME_BG = "#f5972d"
+THEME_BG = "#9797ff"
 THEME_FG = "#1a1a1a"
 THEME_ACCENT = "#2a7de1"
 THEME_ACCENT_FG = "#ffffff"
